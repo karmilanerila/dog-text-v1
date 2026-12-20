@@ -14,10 +14,15 @@ MESSAGE = (
 )
 
 
-def write_entry() -> None:
+def check_gate(message: str) -> None:
     # Gate from the bounty rules: UTF-8 text, 1-160 characters, one line.
-    if not 1 <= len(MESSAGE) <= 160 or "\n" in MESSAGE or not MESSAGE.strip():
+    if not 1 <= len(message) <= 160 or "\n" in message or not message.strip():
         raise ValueError("entry line outside the 1-160 character gate")
+    message.encode("utf-8")
+
+
+def write_entry() -> None:
+    check_gate(MESSAGE)
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or (
         "/output" if os.path.isdir("/output") else os.getcwd()
     )
